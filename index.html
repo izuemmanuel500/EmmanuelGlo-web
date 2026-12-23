@@ -5,27 +5,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071b15">
+
   <meta name="description" content="Celebrate Christmas 2026 with Emmanuel Glow Web. Get your personalised Christmas greeting, Santa verdict and surprise gift!">
+
   <title>Merry Christmas 2026 | Emmanuel Glow Web</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+  <!-- SNOWFALL BACKGROUND -->
   <div class="snow-layer" id="snowLayer"></div>
 
+  <!-- CHRISTMAS MUSIC -->
+  <audio id="christmasMusic" loop preload="auto">
+    <source src="https://upload.wikimedia.org/wikipedia/commons/f/f8/Anonimo_-_We_Wish_You_a_Merry_Christmas.ogg" type="audio/ogg">
+  </audio>
+
+  <!-- HEADER -->
   <header class="topbar">
+
     <a href="#" class="brand">
       <span class="brand-icon">✦</span>
       <span>EMMANUEL <b>GLOW WEB</b></span>
     </a>
+
     <span class="edition">CHRISTMAS EDITION 2026</span>
+
   </header>
 
   <main>
+
+    <!-- HERO SECTION -->
     <section class="hero" id="hero">
+
       <div class="hero-glow"></div>
 
       <div class="eyebrow">
@@ -33,96 +52,194 @@
       </div>
 
       <div class="hero-art">
+
         <div class="art-star star-one">✦</div>
         <div class="art-star star-two">✧</div>
         <div class="art-star star-three">✦</div>
+
         <div class="tree">🎄</div>
         <div class="art-sparkle">✨</div>
+
       </div>
 
-      <h1>It's Christmas<br><span>Time!</span></h1>
+      <h1>
+        It's Christmas<br>
+        <span>Time!</span>
+      </h1>
 
       <p class="hero-description">
         A little Christmas magic, a lot of laughter,
         and a special surprise made just for you.
       </p>
 
+      <!-- NAME INPUT -->
       <div class="name-panel">
-        <label for="visitorName">FIRST, WHAT SHOULD WE CALL YOU?</label>
+
+        <label for="visitorName">
+          FIRST, WHAT SHOULD WE CALL YOU?
+        </label>
+
         <div class="name-input-wrap">
           <span>🎁</span>
-          <input id="visitorName" type="text"
+
+          <input
+            id="visitorName"
+            type="text"
             placeholder="Enter your name here..."
-            maxlength="24" autocomplete="given-name">
+            maxlength="24"
+            autocomplete="given-name"
+          >
         </div>
+
         <p class="error-message" id="errorMessage"></p>
+
         <button class="primary-btn" id="startButton">
           UNWRAP MY CHRISTMAS MAGIC <span>→</span>
         </button>
-        <p class="privacy-note">✨ No sign-up. No password. Just Christmas fun.</p>
+
+        <p class="privacy-note">
+          ✨ No sign-up. No password. Just Christmas fun.
+        </p>
+
       </div>
 
       <div class="hero-footer">
-        <span>🎅</span> MADE WITH LOVE FOR THE CHRISTMAS SEASON
+        <span>🎅</span>
+        MADE WITH LOVE FOR THE CHRISTMAS SEASON
       </div>
+
     </section>
 
+    <!-- CHRISTMAS EXPERIENCE -->
     <section class="experience hidden" id="experience">
 
+      <!-- PERSONAL GREETING CARD -->
       <div class="greeting-card" id="greetingCard">
-        <div class="card-decoration">✦ &nbsp; ✧ &nbsp; ✦</div>
-        <p class="card-kicker">A SPECIAL MESSAGE FROM SANTA</p>
+
+        <div class="card-decoration">
+          ✦ &nbsp; ✧ &nbsp; ✦
+        </div>
+
+        <p class="card-kicker">
+          A SPECIAL MESSAGE FROM SANTA
+        </p>
+
         <div class="card-tree">🎄</div>
-        <p class="card-small">MERRY CHRISTMAS</p>
+
+        <p class="card-small">
+          MERRY CHRISTMAS
+        </p>
+
         <h2 id="greetingName">EMMANUEL!</h2>
+
         <p class="card-message">
           May your home be filled with happiness,
           your heart with peace and your Christmas
           with beautiful memories.
         </p>
-        <div class="card-bottom">JOY • LOVE • PEACE • BLESSINGS</div>
+
+        <div class="card-bottom">
+          JOY • LOVE • PEACE • BLESSINGS
+        </div>
+
       </div>
 
+      <!-- SANTA'S VERDICT -->
       <div class="section-heading">
+
         <span class="heading-icon">🎅</span>
+
         <div>
-          <p class="mini-label">STRAIGHT FROM THE NORTH POLE</p>
+          <p class="mini-label">
+            STRAIGHT FROM THE NORTH POLE
+          </p>
+
           <h2>Santa's Verdict</h2>
         </div>
+
       </div>
 
       <div class="verdict-box">
+
         <div class="verdict-top">
           <span>OFFICIAL CHRISTMAS REPORT</span>
           <span>2026</span>
         </div>
-        <div class="verdict-icon" id="verdictIcon">🏆</div>
-        <h3 id="verdictTitle">VERY IMPORTANT GUEST</h3>
-        <p id="verdictText">Santa has reviewed your Christmas file.</p>
-        <div class="verdict-stamp">APPROVED BY SANTA ✓</div>
+
+        <div class="verdict-icon" id="verdictIcon">
+          🏆
+        </div>
+
+        <h3 id="verdictTitle">
+          VERY IMPORTANT GUEST
+        </h3>
+
+        <p id="verdictText">
+          Santa has reviewed your Christmas file.
+        </p>
+
+        <div class="verdict-stamp">
+          APPROVED BY SANTA ✓
+        </div>
+
       </div>
 
+      <!-- CHRISTMAS IDENTITY -->
       <div class="section-heading funny-heading">
+
         <span class="heading-icon">😂</span>
+
         <div>
-          <p class="mini-label">SANTA KNOWS YOUR TYPE</p>
+          <p class="mini-label">
+            SANTA KNOWS YOUR TYPE
+          </p>
+
           <h2>Your Christmas Identity</h2>
         </div>
+
       </div>
 
       <div class="identity-box">
-        <div class="identity-label">YOUR OFFICIAL TITLE</div>
-        <div class="identity-emoji" id="identityEmoji">🍗</div>
-        <h3 id="identityTitle">CHIEF CHICKEN PROTECTOR</h3>
-        <p id="identityText">Your Christmas duty has officially begun.</p>
-        <span class="identity-tag">CERTIFIED DECEMBER LEGEND</span>
+
+        <div class="identity-label">
+          YOUR OFFICIAL TITLE
+        </div>
+
+        <div class="identity-emoji" id="identityEmoji">
+          🍗
+        </div>
+
+        <h3 id="identityTitle">
+          CHIEF CHICKEN PROTECTOR
+        </h3>
+
+        <p id="identityText">
+          Your Christmas duty has officially begun.
+        </p>
+
+        <span class="identity-tag">
+          CERTIFIED DECEMBER LEGEND
+        </span>
+
       </div>
 
+      <!-- CHRISTMAS GIFT -->
       <div class="gift-section">
-        <div class="gift-sparkle">✨ 🎁 ✨</div>
-        <p class="mini-label">ONE LAST SURPRISE</p>
+
+        <div class="gift-sparkle">
+          ✨ 🎁 ✨
+        </div>
+
+        <p class="mini-label">
+          ONE LAST SURPRISE
+        </p>
+
         <h2>Your Christmas Gift Awaits!</h2>
-        <p>Santa has left something special for you. Don't leave without opening it!</p>
+
+        <p>
+          Santa has left something special for you.
+          Don't leave without opening it!
+        </p>
 
         <button class="gift-button" id="giftButton">
           <span>🎁</span>
@@ -130,37 +247,70 @@
         </button>
 
         <div class="gift-reveal hidden" id="giftReveal">
+
           <div class="gift-open-icon">💝</div>
-          <h3 id="giftTitle">A GIFT OF BLESSINGS</h3>
+
+          <h3 id="giftTitle">
+            A GIFT OF BLESSINGS
+          </h3>
+
           <p id="giftText"></p>
+
         </div>
+
       </div>
 
+      <!-- SHARE SECTION -->
       <div class="share-section">
-        <h2>Don't Enjoy Christmas Alone! ❤️</h2>
-        <p>Send this Christmas experience to your friends. Let them discover their own Christmas identity!</p>
+
+        <h2>
+          Don't Enjoy Christmas Alone! ❤️
+        </h2>
+
+        <p>
+          Send this Christmas experience to your friends.
+          Let them discover their own Christmas identity!
+        </p>
 
         <button class="share-button" id="shareButton">
-          <span>📲</span> SHARE MY CHRISTMAS
+          <span>📲</span>
+          SHARE MY CHRISTMAS
         </button>
 
         <button class="again-button" id="againButton">
           ↻ &nbsp; TRY WITH ANOTHER NAME
         </button>
+
       </div>
 
     </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer class="footer">
+
     <div class="footer-star">✦</div>
-    <p>SPREADING CHRISTMAS JOY, ONE SMILE AT A TIME.</p>
-    <h3>EMMANUEL <span>GLOW WEB</span></h3>
-    <small>© 2026 • A SPECIAL CHRISTMAS EXPERIENCE</small>
+
+    <p>
+      SPREADING CHRISTMAS JOY, ONE SMILE AT A TIME.
+    </p>
+
+    <h3>
+      EMMANUEL <span>GLOW WEB</span>
+    </h3>
+
+    <small>
+      © 2026 • A SPECIAL CHRISTMAS EXPERIENCE
+    </small>
+
   </footer>
 
+  <!-- TOAST NOTIFICATION -->
   <div class="toast" id="toast"></div>
 
+  <!-- JAVASCRIPT -->
   <script src="app.js"></script>
+
 </body>
 </html>
