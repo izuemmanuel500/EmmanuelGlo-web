@@ -6,7 +6,36 @@
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
+/* AUTOMATIC CHRISTMAS MUSIC */
 
+const christmasMusic = $("christmasMusic");
+
+let musicStarted = false;
+
+async function startAutomaticMusic() {
+  if (musicStarted) return;
+
+  try {
+    await christmasMusic.play();
+    musicStarted = true;
+  } catch (error) {
+    // Browser blocked autoplay.
+    // Wait for the visitor's first interaction.
+  }
+}
+
+document.addEventListener("DOMContentLoaded", startAutomaticMusic);
+
+["click", "touchstart", "keydown"].forEach(eventName => {
+  document.addEventListener(eventName, startAutomaticMusic, {
+    once: true
+  });
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && !christmasMusic.paused) return;
+  if (!document.hidden && !musicStarted) startAutomaticMusic();
+});
 const $ = (id) => document.getElementById(id);
 
 const nameInput = $("visitorName");
