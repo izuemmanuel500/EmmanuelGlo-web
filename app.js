@@ -4,12 +4,11 @@ document.addEventListener("DOMContentLoaded", function () {
     // ==========================================
     // EMMANUEL GLOW WEB
     // CHRISTMAS EXPERIENCE 2026
-    // FULL APP.JS — MATCHES YOUR HTML
+    // SANTA EMMANUEL UPGRADE
     // ==========================================
 
     const $ = (id) => document.getElementById(id);
 
-    // PAGE ELEMENTS
     const hero = $("hero");
     const experience = $("experience");
     const nameInput = $("visitorName");
@@ -35,8 +34,23 @@ document.addEventListener("DOMContentLoaded", function () {
     const againButton = $("againButton");
     const toast = $("toast");
 
+    // SANTA ELEMENTS
+    const santaStatus = $("santaStatus");
+    const santaGiftArrival = $("santaGiftArrival");
+    const santaPresentPile = $("santaPresentPile");
+    const giftDeliveryMessage = $("giftDeliveryMessage");
+
+    const santaChatMessages = $("santaChatMessages");
+    const santaChatInput = $("santaChatInput");
+    const santaSendButton = $("santaSendButton");
+    const santaMicButton = $("santaMicButton");
+    const santaVoiceButton = $("santaVoiceButton");
+
     let currentName = "";
     let giftOpened = false;
+    let santaVoiceEnabled = false;
+    let recognition = null;
+    let conversationStarted = false;
 
     // ==========================================
     // CHRISTMAS MUSIC
@@ -52,14 +66,12 @@ document.addEventListener("DOMContentLoaded", function () {
             await christmasMusic.play();
             musicStarted = true;
         } catch (error) {
-            console.log("Music will start after your first interaction.");
+            console.log("Music will start after interaction.");
         }
     }
 
-    // Try autoplay immediately.
     startChristmasMusic();
 
-    // Retry when the visitor interacts with the page.
     ["pointerdown", "keydown", "touchstart", "click"].forEach(eventName => {
         document.addEventListener(eventName, startChristmasMusic, {
             once: true
@@ -224,234 +236,319 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ==========================================
-    // START CHRISTMAS EXPERIENCE
+    // SANTA VOICE
     // ==========================================
 
-    function startChristmas(name) {
-
-        const cleanName = name.trim();
-
-        if (!cleanName) {
-            if (errorMessage) {
-                errorMessage.textContent = "Please enter your name first. 🎄";
-            }
-
-            if (nameInput) nameInput.focus();
+    function santaSpeak(message) {
+        if (!santaVoiceEnabled || !("speechSynthesis" in window)) {
             return;
         }
 
-        if (errorMessage) {
-            errorMessage.textContent = "";
-        }
+        window.speechSynthesis.cancel();
 
-        currentName = cleanName;
-        giftOpened = false;
+        const speech = new SpeechSynthesisUtterance(message);
 
-        startChristmasMusic();
+        speech.lang = "en-US";
+        speech.rate = 0.88;
+        speech.pitch = 0.85;
+        speech.volume = 1;
 
-        // Personal greeting
-        if (greetingName) {
-            greetingName.textContent = cleanName.toUpperCase() + "!";
-        }
-
-        // Santa's verdict
-        const verdict = randomItem(verdicts);
-
-        if (verdictIcon) verdictIcon.textContent = verdict.icon;
-        if (verdictTitle) verdictTitle.textContent = verdict.title;
-        if (verdictText) verdictText.textContent = verdict.text;
-
-        // Christmas identity
-        const identity = randomItem(identities);
-
-        if (identityEmoji) identityEmoji.textContent = identity.emoji;
-        if (identityTitle) identityTitle.textContent = identity.title;
-        if (identityText) identityText.textContent = identity.text;
-
-        // Reset gift
-        if (giftReveal) giftReveal.classList.add("hidden");
-
-        if (giftButton) {
-            giftButton.disabled = false;
-            giftButton.innerHTML = "<span>🎁</span> OPEN MY CHRISTMAS GIFT";
-        }
-
-        // Show experience
-        if (hero) hero.classList.add("hidden");
-        if (experience) experience.classList.remove("hidden");
-
-        // Save personalised name in URL
-        try {
-            const url = new URL(window.location.href);
-            url.searchParams.set("name", cleanName);
-            window.history.replaceState({}, "", url);
-        } catch (error) {
-            console.log("URL update unavailable.");
-        }
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+        window.speechSynthesis.speak(speech);
     }
 
-    // ==========================================
-    // START BUTTON
-    // ==========================================
+    if (santaVoiceButton) {
+        santaVoiceButton.addEventListener("click", function () {
 
-    if (startButton) {
-        startButton.addEventListener("click", function () {
-            startChristmas(nameInput ? nameInput.value : "");
-        });
-    }
-
-    if (nameInput) {
-        nameInput.addEventListener("keydown", function (event) {
-            if (event.key === "Enter") {
-                startChristmas(nameInput.value);
-            }
-        });
-    }
-
-    // ==========================================
-    // OPEN CHRISTMAS GIFT
-    // ==========================================
-
-    if (giftButton) {
-        giftButton.addEventListener("click", function () {
-
-            if (giftOpened) return;
-
-            giftOpened = true;
-
-            const gift = randomItem(gifts);
-
-            if (giftTitle) giftTitle.textContent = gift.title;
-            if (giftText) giftText.textContent = gift.text;
-
-            if (giftReveal) {
-                giftReveal.classList.remove("hidden");
+            if (!("speechSynthesis" in window)) {
+                showToast("Santa's voice is not supported by this browser.");
+                return;
             }
 
-            giftButton.disabled = true;
-            giftButton.innerHTML = "<span>❤️</span> GIFT OPENED";
+            santaVoiceEnabled = !santaVoiceEnabled;
 
-            showToast("Your Christmas gift has been opened! 🎁");
-        });
-    }
-
-    // ==========================================
-    // SHARE CHRISTMAS EXPERIENCE
-    // ==========================================
-
-    if (shareButton) {
-        shareButton.addEventListener("click", async function () {
-
-            const shareUrl = new URL(window.location.href);
-            shareUrl.searchParams.set("name", currentName);
-
-            const message =
-                "Merry Christmas! 🎄😂\n\n" +
-                "I just discovered my Christmas identity!\n\n" +
-                "Visit this website, enter your name, discover what Santa thinks about you and open your Christmas gift! 🎁\n\n" +
-                shareUrl.toString();
-
-            if (navigator.share) {
-                try {
-                    await navigator.share({
-                        title: "My Christmas Experience 🎄",
-                        text: message,
-                        url: shareUrl.toString()
-                    });
-                } catch (error) {
-                    if (error.name !== "AbortError") {
-                        showToast("Unable to share. Try again.");
-                    }
-                }
+            if (santaVoiceEnabled) {
+                santaVoiceButton.textContent = "🔊 SANTA'S VOICE ON";
+                santaSpeak("Ho ho ho! Merry Christmas! Welcome to my Christmas house!");
+                showToast("Santa's voice is now enabled!");
             } else {
-                const whatsappUrl =
-                    "https://wa.me/?text=" + encodeURIComponent(message);
-
-                window.open(whatsappUrl, "_blank");
+                window.speechSynthesis.cancel();
+                santaVoiceButton.textContent = "🔊 ENABLE SANTA'S VOICE";
+                showToast("Santa's voice is turned off.");
             }
         });
     }
 
     // ==========================================
-    // TRY ANOTHER NAME
+    // SANTA CHAT MESSAGE DISPLAY
     // ==========================================
 
-    if (againButton) {
-        againButton.addEventListener("click", function () {
+    function addChatMessage(message, sender) {
 
-            if (experience) experience.classList.add("hidden");
-            if (hero) hero.classList.remove("hidden");
+        if (!santaChatMessages) return;
 
-            if (nameInput) {
-                nameInput.value = "";
-                nameInput.focus();
-            }
+        const messageBox = document.createElement("div");
 
-            if (errorMessage) {
-                errorMessage.textContent = "";
-            }
+        messageBox.className =
+            "chat-message " +
+            (sender === "visitor" ? "visitor-message" : "santa-message");
 
-            currentName = "";
-            giftOpened = false;
+        const speaker = document.createElement("span");
+        speaker.className = "chat-speaker";
 
-            try {
-                const url = new URL(window.location.href);
-                url.searchParams.delete("name");
-                window.history.replaceState({}, "", url);
-            } catch (error) {
-                console.log("URL reset unavailable.");
-            }
+        speaker.textContent =
+            sender === "visitor" ? currentName : "Santa Emmanuel";
 
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-        });
-    }
+        const paragraph = document.createElement("p");
+        paragraph.textContent = message;
 
-    // ==========================================
-    // SNOWFALL EFFECT
-    // ==========================================
+        messageBox.appendChild(speaker);
+        messageBox.appendChild(paragraph);
 
-    const snowLayer = $("snowLayer");
+        santaChatMessages.appendChild(messageBox);
 
-    if (snowLayer) {
+        santaChatMessages.scrollTop =
+            santaChatMessages.scrollHeight;
 
-        for (let i = 0; i < 45; i++) {
-
-            const snowflake = document.createElement("span");
-
-            snowflake.textContent = "❄";
-            snowflake.className = "snowflake";
-
-            snowflake.style.left = Math.random() * 100 + "%";
-            snowflake.style.animationDuration =
-                (Math.random() * 8 + 6) + "s";
-
-            snowflake.style.animationDelay =
-                Math.random() * 8 + "s";
-
-            snowflake.style.fontSize =
-                (Math.random() * 12 + 8) + "px";
-
-            snowLayer.appendChild(snowflake);
+        if (sender === "santa") {
+            santaSpeak(message);
         }
     }
 
     // ==========================================
-    // OPEN PERSONALIZED SHARED LINK
+    // SANTA'S PERSONAL RESPONSES
     // ==========================================
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const savedName = urlParams.get("name");
+    function getSantaReply(message) {
 
-    if (savedName && savedName.trim()) {
-        startChristmas(savedName);
+        const text = message.toLowerCase();
+
+        if (
+            text.includes("how are you") ||
+            text.includes("how are u") ||
+            text.includes("how is santa")
+        ) {
+            return "Ho ho ho! I'm doing wonderfully, " + currentName +
+                "! Christmas is making me very happy. How are you doing?";
+        }
+
+        if (
+            text.includes("i am fine") ||
+            text.includes("i'm fine") ||
+            text.includes("am fine") ||
+            text.includes("i am good") ||
+            text.includes("i'm good")
+        ) {
+            return "That makes Santa very happy, " + currentName +
+                "! Keep smiling. You deserve a beautiful Christmas! ❤️";
+        }
+
+        if (
+            text.includes("not fine") ||
+            text.includes("sad") ||
+            text.includes("bad") ||
+            text.includes("not happy")
+        ) {
+            return "Oh dear, " + currentName +
+                ". Santa is sending you a big Christmas hug. I hope things get better. You are important, and you deserve kindness. ❤️";
+        }
+
+        if (
+            text.includes("have you eaten") ||
+            text.includes("have you eat") ||
+            text.includes("have you had food")
+        ) {
+            return "Ho ho ho! Of course! I have been eating Christmas cookies! 😂 Have you eaten your Christmas food, " +
+                currentName + "?";
+        }
+
+        if (
+            text.includes("i have eaten") ||
+            text.includes("i ate") ||
+            text.includes("yes i have") ||
+            text.includes("i don chop")
+        ) {
+            return "Excellent! 😂 Santa hopes you enjoyed your food. Please remember to save some chicken for me!";
+        }
+
+        if (
+            text.includes("i have not eaten") ||
+            text.includes("not eaten") ||
+            text.includes("haven't eaten") ||
+            text.includes("no food")
+        ) {
+            return "Oh no, " + currentName +
+                "! Please make sure you get something to eat. Santa wants you happy and healthy this Christmas. ❤️";
+        }
+
+        if (
+            text.includes("merry christmas") ||
+            text.includes("happy christmas")
+        ) {
+            return "Merry Christmas to you too, " + currentName +
+                "! May your home be filled with love, peace and happiness! 🎄";
+        }
+
+        if (
+            text.includes("thank you") ||
+            text.includes("thanks")
+        ) {
+            return "You're very welcome, " + currentName +
+                "! Santa appreciates you. Keep spreading happiness! ❤️";
+        }
+
+        if (
+            text.includes("gift") ||
+            text.includes("present")
+        ) {
+            return "Ho ho ho! I love Christmas gifts! You can choose one above and send it straight to me! 🎁";
+        }
+
+        if (
+            text.includes("who are you") ||
+            text.includes("your name")
+        ) {
+            return "I'm Santa Emmanuel, the Christmas host of Emmanuel Glow Web! Welcome to my Christmas world! 🎅";
+        }
+
+        if (
+            text.includes("where are you") ||
+            text.includes("where is santa")
+        ) {
+            return "I'm right here at my Christmas house, " + currentName +
+                "! The North Pole is full of gifts and Christmas magic! ❄️";
+        }
+
+        if (
+            text.includes("love you") ||
+            text.includes("i love you")
+        ) {
+            return "Awww! Santa loves spreading happiness too, " +
+                currentName + "! Sending you Christmas love! ❤️";
+        }
+
+        if (
+            text.includes("bye") ||
+            text.includes("goodbye")
+        ) {
+            return "Goodbye, " + currentName +
+                "! Have a wonderful Christmas. Don't forget to share happiness! 🎄";
+        }
+
+        return "Ho ho ho! That's interesting, " + currentName +
+            "! Tell Santa more. I'm enjoying our Christmas conversation! 🎅";
     }
 
-});
+    // ==========================================
+    // START CHAT
+    // ==========================================
+
+    function startSantaConversation() {
+
+        if (!santaChatMessages || conversationStarted) return;
+
+        conversationStarted = true;
+
+        santaChatMessages.innerHTML = "";
+
+        const greeting =
+            "Ho ho ho! Merry Christmas, " + currentName +
+            "! Welcome to my Christmas house. How are you doing today? Have you eaten?";
+
+        addChatMessage(greeting, "santa");
+
+        if (santaStatus) {
+            santaStatus.textContent = "Happy to see " + currentName + "! ❤️";
+        }
+    }
+
+    // ==========================================
+    // SEND CHAT MESSAGE
+    // ==========================================
+
+    function sendSantaMessage() {
+
+        if (!santaChatInput) return;
+
+        const message = santaChatInput.value.trim();
+
+        if (!message) return;
+
+        addChatMessage(message, "visitor");
+
+        santaChatInput.value = "";
+
+        const reply = getSantaReply(message);
+
+        setTimeout(() => {
+            addChatMessage(reply, "santa");
+        }, 700);
+    }
+
+    if (santaSendButton) {
+        santaSendButton.addEventListener("click", sendSantaMessage);
+    }
+
+    if (santaChatInput) {
+        santaChatInput.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                sendSantaMessage();
+            }
+        });
+    }
+
+    // ==========================================
+    // MICROPHONE SUPPORT
+    // ==========================================
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (SpeechRecognition) {
+
+        recognition = new SpeechRecognition();
+
+        recognition.lang = "en-US";
+        recognition.continuous = false;
+        recognition.interimResults = false;
+
+        recognition.onresult = function (event) {
+
+            const spokenText =
+                event.results[0][0].transcript;
+
+            if (santaChatInput) {
+                santaChatInput.value = spokenText;
+                sendSantaMessage();
+            }
+        };
+
+        recognition.onerror = function () {
+            showToast("Microphone could not hear you. Please type instead.");
+        };
+
+        recognition.onend = function () {
+            if (santaMicButton) {
+                santaMicButton.textContent = "🎤 TALK TO SANTA";
+            }
+        };
+
+        if (santaMicButton) {
+            santaMicButton.addEventListener("click", function () {
+
+                try {
+                    recognition.start();
+                    santaMicButton.textContent = "🎤 LISTENING...";
+                } catch (error) {
+                    showToast("Microphone is already active.");
+                }
+            });
+        }
+
+    } else if (santaMicButton) {
+
+        santaMicButton.addEventListener("click", function () {
+            showToast("Voice input is unavailable. Please type your message.");
+        });
+    }
+
