@@ -743,3 +743,249 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================
+   EMMANUELGLO WEB
+   COMPACT MOBILE CHRISTMAS EXPERIENCE
+========================================= */
+
+/* Make the founder portrait smaller */
+.founder-showcase {
+  max-width: 280px;
+  margin: 15px auto 22px;
+}
+
+.founder-photo-frame {
+  padding: 5px;
+  border-radius: 15px;
+}
+
+.founder-photo {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.founder-caption {
+  margin-top: 9px;
+  font-size: 11px;
+}
+
+.founder-subcaption {
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* Remove unnecessary hero height */
+.hero {
+  min-height: auto;
+  padding-top: 30px;
+  padding-bottom: 20px;
+}
+
+.hero-art {
+  height: 135px;
+}
+
+.tree {
+  font-size: 90px;
+}
+
+.hero-description {
+  margin: 12px auto 18px;
+  line-height: 1.6;
+}
+
+.name-panel {
+  padding: 17px;
+}
+
+.name-input-wrap {
+  height: 48px;
+}
+
+.primary-btn {
+  height: 48px;
+}
+
+.hero-footer {
+  margin-top: 20px;
+}
+
+/* Compact Christmas experience */
+.experience {
+  margin-top: 15px;
+  margin-bottom: 30px;
+}
+
+.greeting-card {
+  padding: 23px 16px;
+  border-radius: 17px;
+}
+
+.card-tree {
+  font-size: 48px;
+  margin: 7px 0;
+}
+
+.greeting-card h2 {
+  margin: 7px 0;
+}
+
+.card-message {
+  line-height: 1.6;
+}
+
+.card-bottom {
+  margin-top: 17px;
+}
+
+/* Reduce spaces between sections */
+.section-heading {
+  margin: 24px 0 12px;
+  gap: 10px;
+}
+
+.heading-icon {
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+}
+
+.section-heading h2,
+.gift-section h2 {
+  font-size: 21px;
+}
+
+/* Smaller verdict */
+.verdict-box {
+  padding: 15px;
+}
+
+.verdict-icon {
+  font-size: 40px;
+  margin: 12px 0 7px;
+}
+
+.verdict-box h3 {
+  font-size: 17px;
+}
+
+.verdict-box > p {
+  margin: 8px auto 13px;
+  line-height: 1.5;
+}
+
+/* Smaller identity card */
+.identity-box {
+  padding: 18px 15px;
+}
+
+.identity-emoji {
+  font-size: 48px;
+  margin: 9px 0;
+}
+
+.identity-box h3 {
+  font-size: 19px;
+}
+
+.identity-box p {
+  margin: 8px auto 13px;
+}
+
+/* Compact gift section */
+.gift-section {
+  margin-top: 22px;
+  padding: 21px 15px;
+}
+
+.gift-sparkle {
+  margin-bottom: 6px;
+  font-size: 21px;
+}
+
+.gift-section h2 {
+  margin: 8px 0;
+}
+
+.gift-section > p:not(.mini-label) {
+  margin-bottom: 13px;
+}
+
+.gift-button,
+.share-button {
+  min-height: 46px;
+}
+
+/* Compact sharing */
+.share-section {
+  margin-top: 25px;
+}
+
+.share-section h2 {
+  font-size: 21px;
+}
+
+.share-section > p {
+  margin: 8px auto 13px;
+}
+
+.again-button {
+  min-height: 43px;
+}
+
+/* Smaller footer */
+.footer {
+  padding: 20px 12px 25px;
+}
+
+/* Extra optimisation for small phones */
+@media (max-width: 500px) {
+  .hero {
+    width: 92%;
+    min-height: auto;
+    padding-top: 25px;
+    padding-bottom: 15px;
+  }
+
+  .hero-art {
+    height: 115px;
+  }
+
+  .tree {
+    font-size: 78px;
+  }
+
+  .hero-description {
+    font-size: 12px;
+    margin: 10px auto 15px;
+  }
+
+  .founder-showcase {
+    width: 88%;
+    max-width: 260px;
+    margin: 12px auto 18px;
+  }
+
+  .founder-photo {
+    max-height: 390px;
+  }
+
+  .name-panel {
+    padding: 15px 13px;
+  }
+
+  .experience {
+    width: 92%;
+  }
+
+  .section-heading {
+    margin-top: 21px;
+  }
+
+  .footer p {
+    line-height: 1.6;
+  }
+}
