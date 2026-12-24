@@ -414,4 +414,304 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    
+        // ==========================================
+    // START CHRISTMAS EXPERIENCE
+    // ==========================================
+
+    function startChristmas(name) {
+
+        const cleanName = name.trim();
+
+        if (!cleanName) {
+            if (errorMessage) {
+                errorMessage.textContent =
+                    "Please enter your name first. 🎄";
+            }
+
+            if (nameInput) nameInput.focus();
+            return;
+        }
+
+        if (errorMessage) {
+            errorMessage.textContent = "";
+        }
+
+        currentName = cleanName;
+        giftOpened = false;
+
+        startChristmasMusic();
+
+        if (greetingName) {
+            greetingName.textContent =
+                cleanName.toUpperCase() + "!";
+        }
+
+        const verdict = randomItem(verdicts);
+
+        if (verdictIcon) verdictIcon.textContent = verdict.icon;
+        if (verdictTitle) verdictTitle.textContent = verdict.title;
+        if (verdictText) verdictText.textContent = verdict.text;
+
+        const identity = randomItem(identities);
+
+        if (identityEmoji) identityEmoji.textContent = identity.emoji;
+        if (identityTitle) identityTitle.textContent = identity.title;
+        if (identityText) identityText.textContent = identity.text;
+
+        if (giftReveal) {
+            giftReveal.classList.add("hidden");
+        }
+
+        if (giftButton) {
+            giftButton.disabled = false;
+            giftButton.innerHTML =
+                "<span>🎁</span> OPEN MY CHRISTMAS GIFT";
+        }
+
+        if (santaStatus) {
+            santaStatus.textContent =
+                "Welcome, " + currentName + "! Santa is ready. ❤️";
+        }
+
+        if (santaThankYou) {
+            santaThankYou.textContent =
+                "🎅 Santa is ready to receive your gift!";
+        }
+
+        if (giftDeliveryMessage) {
+            giftDeliveryMessage.textContent =
+                "Choose a gift to send to Santa.";
+        }
+
+        renderSantaGifts();
+
+        if (hero) hero.classList.add("hidden");
+        if (experience) experience.classList.remove("hidden");
+
+        try {
+            const url = new URL(window.location.href);
+            url.searchParams.set("name", cleanName);
+            window.history.replaceState({}, "", url);
+        } catch (error) {
+            console.log("URL update unavailable.");
+        }
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    // ==========================================
+    // START BUTTON
+    // ==========================================
+
+    if (startButton) {
+        startButton.addEventListener("click", function () {
+            startChristmas(nameInput ? nameInput.value : "");
+        });
+    }
+
+    if (nameInput) {
+        nameInput.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                startChristmas(nameInput.value);
+            }
+        });
+    }
+
+    // ==========================================
+    // OPEN CHRISTMAS GIFT
+    // ==========================================
+
+    if (giftButton) {
+        giftButton.addEventListener("click", function () {
+
+            if (giftOpened) return;
+
+            giftOpened = true;
+
+            const gift = randomItem(gifts);
+
+            if (giftTitle) {
+                giftTitle.textContent = gift.title;
+            }
+
+            if (giftText) {
+                giftText.textContent = gift.text;
+            }
+
+            if (giftReveal) {
+                giftReveal.classList.remove("hidden");
+            }
+
+            giftButton.disabled = true;
+
+            giftButton.innerHTML =
+                "<span>❤️</span> GIFT OPENED";
+
+            showToast("Your Christmas gift has been opened! 🎁");
+        });
+    }
+
+    // ==========================================
+    // SHARE CHRISTMAS EXPERIENCE
+    // ==========================================
+
+    if (shareButton) {
+        shareButton.addEventListener("click", async function () {
+
+            const shareUrl = new URL(window.location.href);
+
+            if (currentName) {
+                shareUrl.searchParams.set("name", currentName);
+            }
+
+            const message =
+                "Merry Christmas! 🎄😂\n\n" +
+                "I just discovered my Christmas identity!\n\n" +
+                "Visit this website, enter your name, discover what Santa thinks about you and open your Christmas gift! 🎁\n\n" +
+                shareUrl.toString();
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: "My Christmas Experience 🎄",
+                        text: message,
+                        url: shareUrl.toString()
+                    });
+                } catch (error) {
+                    if (error.name !== "AbortError") {
+                        showToast("Unable to share. Try again.");
+                    }
+                }
+            } else {
+
+                const whatsappUrl =
+                    "https://wa.me/?text=" +
+                    encodeURIComponent(message);
+
+                window.open(whatsappUrl, "_blank");
+            }
+        });
+    }
+
+    // ==========================================
+    // TRY ANOTHER NAME
+    // ==========================================
+
+    if (againButton) {
+        againButton.addEventListener("click", function () {
+
+            if (experience) {
+                experience.classList.add("hidden");
+            }
+
+            if (hero) {
+                hero.classList.remove("hidden");
+            }
+
+            if (nameInput) {
+                nameInput.value = "";
+                nameInput.focus();
+            }
+
+            if (errorMessage) {
+                errorMessage.textContent = "";
+            }
+
+            currentName = "";
+            giftOpened = false;
+
+            if (giftReveal) {
+                giftReveal.classList.add("hidden");
+            }
+
+            if (giftButton) {
+                giftButton.disabled = false;
+                giftButton.innerHTML =
+                    "<span>🎁</span> OPEN MY CHRISTMAS GIFT";
+            }
+
+            if (santaGiftArrival) {
+                santaGiftArrival.classList.remove("delivering");
+            }
+
+            if (santaStatus) {
+                santaStatus.textContent =
+                    "Waiting for your visit ❤️";
+            }
+
+            if (santaThankYou) {
+                santaThankYou.textContent =
+                    "🎅 Santa is ready to receive your gift!";
+            }
+
+            if (giftDeliveryMessage) {
+                giftDeliveryMessage.textContent =
+                    "Choose a gift to send to Santa.";
+            }
+
+            // Keep all previously delivered gifts.
+            renderSantaGifts();
+
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.delete("name");
+                window.history.replaceState({}, "", url);
+            } catch (error) {
+                console.log("URL reset unavailable.");
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    }
+
+    // ==========================================
+    // SNOWFALL EFFECT
+    // ==========================================
+
+    const snowLayer = $("snowLayer");
+
+    if (snowLayer && !snowLayer.children.length) {
+
+        for (let i = 0; i < 45; i++) {
+
+            const snowflake = document.createElement("span");
+
+            snowflake.textContent = "❄";
+            snowflake.className = "snowflake";
+
+            snowflake.style.left =
+                Math.random() * 100 + "%";
+
+            snowflake.style.animationDuration =
+                (Math.random() * 8 + 6) + "s";
+
+            snowflake.style.animationDelay =
+                Math.random() * 8 + "s";
+
+            snowflake.style.fontSize =
+                (Math.random() * 12 + 8) + "px";
+
+            snowLayer.appendChild(snowflake);
+        }
+    }
+
+    // ==========================================
+    // OPEN PERSONALISED SHARED LINK
+    // ==========================================
+
+    const urlParams =
+        new URLSearchParams(window.location.search);
+
+    const savedName = urlParams.get("name");
+
+    if (savedName && savedName.trim()) {
+        startChristmas(savedName);
+    }
+
+});
