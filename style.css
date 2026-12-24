@@ -1,12 +1,11 @@
 
 :root {
-  --green: #071b15;
-  --green-light: #103a2a;
-  --gold: #f4cc78;
-  --gold-light: #ffe9b1;
-  --red: #bd3942;
+  --green: #052416;
+  --green-light: #0b3823;
+  --gold: #ffd34f;
+  --gold-light: #ffe9a6;
   --white: #fffaf0;
-  --muted: #b9c9bd;
+  --muted: #d5e1d7;
 }
 
 * {
@@ -20,9 +19,7 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(ellipse at 50% 10%, #16412e 0%, transparent 48%),
-    linear-gradient(160deg, #071b15, #06120f 65%, #10291d);
+  background: #04180f;
   color: var(--white);
   font-family: 'DM Sans', sans-serif;
   min-height: 100vh;
@@ -66,289 +63,185 @@ button {
   }
 }
 
-/* HEADER */
+/* MAIN HOMEPAGE - YOUR REAL CHRISTMAS PICTURE */
 
-.topbar {
-  width: min(1120px, 92%);
-  margin: auto;
-  min-height: 75px;
+.hero {
+  width: 100%;
+  min-height: 100svh;
+  position: relative;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #ffffff16;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 15px 24px;
+
+  background-color: #052416;
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 48%,
+      rgba(2, 25, 13, .12) 62%,
+      rgba(2, 25, 13, .90) 83%,
+      #04180f 100%
+    ),
+    url("./file_0000000082f09211ad0aa89d5ad879bf.png");
+
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% auto;
+}
+
+/* NAME PANEL */
+
+.hero-content {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
   position: relative;
   z-index: 2;
 }
 
-.brand {
-  color: white;
-  text-decoration: none;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.brand b {
-  color: var(--gold);
-}
-
-.brand-icon {
-  color: var(--gold);
-  font-size: 24px;
-}
-
-.edition {
-  color: var(--gold);
-  font-size: 9px;
-  letter-spacing: 2px;
-  font-weight: 700;
-}
-
-/* HERO */
-
-.hero {
-  width: min(760px, 92%);
-  min-height: 700px;
-  margin: auto;
-  padding: 62px 0 35px;
-  text-align: center;
-  position: relative;
-}
-
-.hero-glow {
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  background: #d8a84c15;
-  filter: blur(90px);
-  border-radius: 50%;
-  top: 90px;
-  left: 50%;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--gold);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  position: relative;
-}
-
-.eyebrow span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #e7c16f;
-  box-shadow: 0 0 12px #e7c16f;
-}
-
-.hero-art {
-  height: 205px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  z-index: 1;
-}
-
-.tree {
-  font-size: 118px;
-  filter: drop-shadow(0 12px 22px #0008);
-  animation: floatTree 3s ease-in-out infinite;
-}
-
-@keyframes floatTree {
-  50% { transform: translateY(-9px) rotate(2deg); }
-}
-
-.art-star {
-  position: absolute;
-  color: var(--gold);
-  animation: sparkle 2s ease-in-out infinite;
-}
-
-.star-one { left: 23%; top: 34px; font-size: 25px; }
-.star-two { right: 22%; top: 70px; font-size: 30px; animation-delay: .7s; }
-.star-three { left: 30%; bottom: 25px; font-size: 17px; animation-delay: 1s; }
-
-.art-sparkle {
-  position: absolute;
-  right: 28%;
-  bottom: 25px;
-  font-size: 25px;
-}
-
-@keyframes sparkle {
-  50% { opacity: .25; transform: scale(.75); }
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(48px, 9vw, 82px);
-  line-height: .99;
-  letter-spacing: -2px;
-  position: relative;
-}
-
-.hero h1 span {
-  color: var(--gold);
-}
-
-.hero-description {
-  max-width: 440px;
-  margin: 22px auto 32px;
-  line-height: 1.8;
-  color: var(--muted);
-  font-size: 14px;
-}
-
 .name-panel {
-  max-width: 440px;
-  margin: auto;
-  padding: 25px;
-  background: linear-gradient(145deg, #ffffff12, #ffffff05);
-  border: 1px solid #f4cc7835;
-  border-radius: 20px;
-  box-shadow: 0 20px 65px #0003;
-  position: relative;
-  z-index: 1;
+  width: 100%;
+  padding: 17px 15px 13px;
+  border: 2px solid var(--gold);
+  border-radius: 23px;
+
+  background: rgba(2, 35, 18, .94);
+  box-shadow:
+    0 0 25px #ffd34f35,
+    0 12px 35px #0008;
 }
 
-.name-panel label {
-  display: block;
-  text-align: left;
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
   color: var(--gold);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1.4px;
-  margin-bottom: 12px;
+  font-size: clamp(11px, 3.2vw, 17px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.panel-heading span {
+  font-size: 27px;
 }
 
 .name-input-wrap {
+  height: 53px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  background: #06150f;
-  border: 1px solid #ffffff25;
+  gap: 12px;
   padding: 0 14px;
-  border-radius: 11px;
-  height: 55px;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  background: #03190e;
+}
+
+.name-input-wrap span {
+  font-size: 22px;
 }
 
 .name-input-wrap input {
-  flex: 1;
   width: 100%;
+  flex: 1;
+  min-width: 0;
   background: transparent;
   border: 0;
   outline: 0;
   color: white;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .name-input-wrap input::placeholder {
-  color: #8c9c91;
+  color: #b9c6bd;
+}
+
+.error-message {
+  color: #ffaaaa;
+  font-size: 11px;
+  margin-top: 7px;
+  text-align: left;
 }
 
 .primary-btn {
   width: 100%;
-  margin-top: 16px;
-  height: 54px;
-  background: linear-gradient(110deg, #f1ca7b, #d9a747);
+  min-height: 53px;
+  margin-top: 13px;
   border: 0;
-  border-radius: 11px;
-  color: #172319;
-  font-size: 11px;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #ffe16b, #f2a900);
+  color: #101b0d;
+  font-size: clamp(11px, 3.1vw, 15px);
   font-weight: 900;
-  letter-spacing: .7px;
-  box-shadow: 0 8px 25px #d9a74722;
+  letter-spacing: .4px;
+  box-shadow: 0 6px 18px #e5a90040;
   transition: .25s;
 }
 
-.primary-btn:hover, .gift-button:hover, .share-button:hover {
-  transform: translateY(-3px);
+.primary-btn:hover {
+  transform: translateY(-2px);
   filter: brightness(1.08);
 }
 
 .primary-btn span {
-  margin-left: 8px;
-  font-size: 17px;
+  margin-left: 7px;
+  font-size: 20px;
 }
 
 .privacy-note {
-  color: #93a89a;
+  text-align: center;
+  color: white;
   font-size: 10px;
-  margin-top: 14px;
-}
-
-.error-message {
-  color: #ff9a9a;
-  font-size: 11px;
-  text-align: left;
-  margin-top: 8px;
+  margin-top: 11px;
 }
 
 .hero-footer {
-  color: #94a79a;
+  text-align: center;
+  color: white;
   font-size: 9px;
-  letter-spacing: 1.5px;
-  margin-top: 40px;
-}
-
-.hero-footer span {
-  font-size: 17px;
-  vertical-align: middle;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-top: 22px;
+  text-shadow: 0 2px 5px #000;
 }
 
 /* EXPERIENCE */
 
 .experience {
   width: min(620px, 92%);
-  margin: 25px auto 65px;
-  animation: enter .8s ease;
+  margin: 25px auto 40px;
+  animation: enter .6s ease;
 }
 
 @keyframes enter {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .greeting-card {
   text-align: center;
-  padding: 36px 22px;
+  padding: 27px 18px;
   border: 1px solid #f4cc7880;
-  border-radius: 22px;
+  border-radius: 20px;
   background:
     radial-gradient(circle at top, #34704a, transparent 65%),
     linear-gradient(145deg, #145036, #09291c);
-  box-shadow: 0 18px 55px #0004;
-  position: relative;
-  overflow: hidden;
+  box-shadow: 0 18px 45px #0005;
 }
-
-.greeting-card::before,
-.greeting-card::after {
-  content: "✦";
-  position: absolute;
-  color: var(--gold);
-  font-size: 80px;
-  opacity: .14;
-}
-
-.greeting-card::before { top: -18px; left: -5px; }
-.greeting-card::after { bottom: -25px; right: -5px; }
 
 .card-decoration {
   color: var(--gold);
   letter-spacing: 8px;
-  font-size: 22px;
+  font-size: 21px;
 }
 
 .card-kicker, .mini-label {
@@ -359,13 +252,13 @@ button {
 }
 
 .card-tree {
-  font-size: 72px;
-  margin: 15px 0;
+  font-size: 55px;
+  margin: 9px 0;
 }
 
 .card-small {
   color: var(--gold);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 4px;
 }
@@ -374,7 +267,7 @@ button {
   font-family: 'Playfair Display', serif;
   font-size: clamp(29px, 7vw, 49px);
   color: var(--gold-light);
-  margin: 10px 0 15px;
+  margin: 9px 0;
   overflow-wrap: anywhere;
 }
 
@@ -382,7 +275,7 @@ button {
   max-width: 390px;
   margin: auto;
   color: #e0ede2;
-  line-height: 1.8;
+  line-height: 1.7;
   font-size: 13px;
 }
 
@@ -390,32 +283,33 @@ button {
   color: var(--gold);
   font-size: 9px;
   letter-spacing: 2px;
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
-/* SECTION HEADINGS */
+/* HEADINGS */
 
 .section-heading {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin: 43px 0 18px;
+  gap: 12px;
+  margin: 27px 0 13px;
 }
 
 .heading-icon {
-  width: 48px;
-  height: 48px;
+  width: 43px;
+  height: 43px;
   background: #ffffff0c;
   border: 1px solid #f4cc7838;
   display: grid;
   place-items: center;
-  border-radius: 14px;
-  font-size: 24px;
+  border-radius: 13px;
+  font-size: 22px;
 }
 
-.section-heading h2, .gift-section h2 {
+.section-heading h2,
+.gift-section h2 {
   font-family: 'Playfair Display', serif;
-  font-size: 25px;
+  font-size: 23px;
   margin-top: 4px;
 }
 
@@ -425,8 +319,8 @@ button {
   text-align: center;
   background: linear-gradient(140deg, #102b20, #0c2119);
   border: 1px solid #f4cc783e;
-  border-radius: 18px;
-  padding: 20px;
+  border-radius: 17px;
+  padding: 17px;
 }
 
 .verdict-top {
@@ -439,22 +333,21 @@ button {
 }
 
 .verdict-icon {
-  font-size: 56px;
-  margin: 23px 0 10px;
+  font-size: 45px;
+  margin: 15px 0 8px;
 }
 
 .verdict-box h3 {
   color: var(--gold);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 900;
-  letter-spacing: 1px;
 }
 
 .verdict-box > p {
   color: #c2d0c5;
   font-size: 13px;
-  line-height: 1.7;
-  margin: 12px auto 20px;
+  line-height: 1.6;
+  margin: 9px auto 15px;
 }
 
 .verdict-stamp {
@@ -465,17 +358,16 @@ button {
   color: var(--gold);
   font-size: 9px;
   font-weight: 800;
-  letter-spacing: 1px;
 }
 
 /* IDENTITY */
 
 .identity-box {
-  padding: 25px 20px;
+  padding: 21px 16px;
   text-align: center;
   background: linear-gradient(145deg, #3a2020, #241519);
   border: 1px solid #f1b76c45;
-  border-radius: 18px;
+  border-radius: 17px;
 }
 
 .identity-label {
@@ -486,21 +378,21 @@ button {
 }
 
 .identity-emoji {
-  font-size: 65px;
-  margin: 17px 0 10px;
+  font-size: 52px;
+  margin: 10px 0;
 }
 
 .identity-box h3 {
   color: #ffdc9b;
   font-family: 'Playfair Display', serif;
-  font-size: 23px;
+  font-size: 20px;
 }
 
 .identity-box p {
   color: #e6d3c9;
   font-size: 13px;
-  line-height: 1.7;
-  margin: 12px auto 20px;
+  line-height: 1.6;
+  margin: 9px auto 16px;
 }
 
 .identity-tag {
@@ -516,21 +408,21 @@ button {
 /* GIFT */
 
 .gift-section {
-  margin-top: 38px;
+  margin-top: 24px;
   text-align: center;
-  padding: 30px 20px;
+  padding: 23px 16px;
   background: linear-gradient(150deg, #153d2b, #0b251a);
   border: 1px solid #f4cc7838;
-  border-radius: 20px;
+  border-radius: 19px;
 }
 
 .gift-sparkle {
-  font-size: 25px;
-  margin-bottom: 12px;
+  font-size: 23px;
+  margin-bottom: 9px;
 }
 
 .gift-section h2 {
-  margin: 12px 0;
+  margin: 10px 0;
   color: var(--gold-light);
 }
 
@@ -538,8 +430,7 @@ button {
   color: #b8cbbd;
   font-size: 12px;
   line-height: 1.7;
-  max-width: 350px;
-  margin: 0 auto 20px;
+  margin: 0 auto 16px;
 }
 
 .gift-button, .share-button {
@@ -547,12 +438,10 @@ button {
   color: #182319;
   border: 0;
   border-radius: 11px;
-  min-height: 53px;
+  min-height: 49px;
   width: 100%;
   font-size: 11px;
   font-weight: 900;
-  letter-spacing: .7px;
-  transition: .25s;
 }
 
 .gift-button span {
@@ -563,25 +452,25 @@ button {
 .gift-reveal {
   background: #ffffff0c;
   border: 1px solid #f4cc784d;
-  padding: 20px;
-  margin-top: 20px;
+  padding: 18px;
+  margin-top: 17px;
   border-radius: 14px;
   animation: enter .5s ease;
 }
 
 .gift-open-icon {
-  font-size: 43px;
+  font-size: 40px;
 }
 
 .gift-reveal h3 {
   color: var(--gold);
-  margin: 10px 0;
+  margin: 9px 0;
   font-size: 17px;
 }
 
 .gift-reveal p {
   color: #d8e3d9;
-  line-height: 1.8;
+  line-height: 1.7;
   font-size: 13px;
 }
 
@@ -589,19 +478,19 @@ button {
 
 .share-section {
   text-align: center;
-  margin-top: 42px;
+  margin-top: 29px;
 }
 
 .share-section h2 {
   font-family: 'Playfair Display', serif;
-  font-size: 26px;
+  font-size: 23px;
 }
 
 .share-section > p {
   font-size: 12px;
-  line-height: 1.8;
+  line-height: 1.7;
   color: #aabeb0;
-  margin: 12px auto 20px;
+  margin: 10px auto 15px;
 }
 
 .share-button {
@@ -615,9 +504,9 @@ button {
 }
 
 .again-button {
-  margin-top: 13px;
+  margin-top: 12px;
   width: 100%;
-  min-height: 48px;
+  min-height: 45px;
   border: 1px solid #f4cc7860;
   border-radius: 11px;
   color: var(--gold);
@@ -631,19 +520,19 @@ button {
 .footer {
   text-align: center;
   border-top: 1px solid #ffffff13;
-  padding: 30px 15px 40px;
-  color: #84998b;
+  padding: 25px 15px 35px;
+  color: #aabeb0;
 }
 
 .footer-star {
   color: var(--gold);
-  font-size: 25px;
+  font-size: 24px;
 }
 
 .footer p {
   font-size: 8px;
-  letter-spacing: 1.6px;
-  margin: 12px 0;
+  letter-spacing: 1.5px;
+  margin: 10px 0;
 }
 
 .footer h3 {
@@ -652,15 +541,11 @@ button {
   color: white;
 }
 
-.footer h3 span {
-  color: var(--gold);
-}
-
 .footer small {
   display: block;
   font-size: 8px;
   letter-spacing: 1px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 /* TOAST */
@@ -668,7 +553,7 @@ button {
 .toast {
   position: fixed;
   z-index: 20;
-  bottom: 25px;
+  bottom: 22px;
   left: 50%;
   transform: translate(-50%, 20px);
   background: #f4cc78;
@@ -690,49 +575,35 @@ button {
   transform: translate(-50%, 0);
 }
 
-/* MOBILE */
+/* PHONE ADJUSTMENTS */
 
 @media (max-width: 500px) {
-  .topbar {
-    min-height: 65px;
-  }
-
-  .brand {
-    font-size: 10px;
-  }
-
-  .edition {
-    font-size: 7px;
-    letter-spacing: 1px;
-  }
-
   .hero {
-    padding-top: 45px;
-    min-height: 670px;
-  }
-
-  .hero-art {
-    height: 175px;
-  }
-
-  .tree {
-    font-size: 105px;
+    min-height: 100svh;
+    padding: 0 12px 20px;
+    background-size: 100% auto;
   }
 
   .name-panel {
-    padding: 20px 16px;
+    padding: 15px 12px 12px;
+    border-radius: 19px;
+  }
+
+  .name-input-wrap {
+    height: 49px;
+  }
+
+  .primary-btn {
+    min-height: 49px;
+  }
+
+  .hero-footer {
+    margin-top: 17px;
+    font-size: 8px;
   }
 
   .experience {
-    margin-top: 20px;
-  }
-
-  .greeting-card {
-    padding: 30px 16px;
-  }
-
-  .section-heading h2 {
-    font-size: 22px;
+    width: 92%;
   }
 }
 
@@ -741,251 +612,5 @@ button {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-/* =========================================
-   EMMANUELGLO WEB
-   COMPACT MOBILE CHRISTMAS EXPERIENCE
-========================================= */
-
-/* Make the founder portrait smaller */
-.founder-showcase {
-  max-width: 280px;
-  margin: 15px auto 22px;
-}
-
-.founder-photo-frame {
-  padding: 5px;
-  border-radius: 15px;
-}
-
-.founder-photo {
-  width: 100%;
-  max-height: 420px;
-  object-fit: contain;
-  border-radius: 10px;
-}
-
-.founder-caption {
-  margin-top: 9px;
-  font-size: 11px;
-}
-
-.founder-subcaption {
-  font-size: 11px;
-  margin-top: 4px;
-}
-
-/* Remove unnecessary hero height */
-.hero {
-  min-height: auto;
-  padding-top: 30px;
-  padding-bottom: 20px;
-}
-
-.hero-art {
-  height: 135px;
-}
-
-.tree {
-  font-size: 90px;
-}
-
-.hero-description {
-  margin: 12px auto 18px;
-  line-height: 1.6;
-}
-
-.name-panel {
-  padding: 17px;
-}
-
-.name-input-wrap {
-  height: 48px;
-}
-
-.primary-btn {
-  height: 48px;
-}
-
-.hero-footer {
-  margin-top: 20px;
-}
-
-/* Compact Christmas experience */
-.experience {
-  margin-top: 15px;
-  margin-bottom: 30px;
-}
-
-.greeting-card {
-  padding: 23px 16px;
-  border-radius: 17px;
-}
-
-.card-tree {
-  font-size: 48px;
-  margin: 7px 0;
-}
-
-.greeting-card h2 {
-  margin: 7px 0;
-}
-
-.card-message {
-  line-height: 1.6;
-}
-
-.card-bottom {
-  margin-top: 17px;
-}
-
-/* Reduce spaces between sections */
-.section-heading {
-  margin: 24px 0 12px;
-  gap: 10px;
-}
-
-.heading-icon {
-  width: 40px;
-  height: 40px;
-  font-size: 20px;
-}
-
-.section-heading h2,
-.gift-section h2 {
-  font-size: 21px;
-}
-
-/* Smaller verdict */
-.verdict-box {
-  padding: 15px;
-}
-
-.verdict-icon {
-  font-size: 40px;
-  margin: 12px 0 7px;
-}
-
-.verdict-box h3 {
-  font-size: 17px;
-}
-
-.verdict-box > p {
-  margin: 8px auto 13px;
-  line-height: 1.5;
-}
-
-/* Smaller identity card */
-.identity-box {
-  padding: 18px 15px;
-}
-
-.identity-emoji {
-  font-size: 48px;
-  margin: 9px 0;
-}
-
-.identity-box h3 {
-  font-size: 19px;
-}
-
-.identity-box p {
-  margin: 8px auto 13px;
-}
-
-/* Compact gift section */
-.gift-section {
-  margin-top: 22px;
-  padding: 21px 15px;
-}
-
-.gift-sparkle {
-  margin-bottom: 6px;
-  font-size: 21px;
-}
-
-.gift-section h2 {
-  margin: 8px 0;
-}
-
-.gift-section > p:not(.mini-label) {
-  margin-bottom: 13px;
-}
-
-.gift-button,
-.share-button {
-  min-height: 46px;
-}
-
-/* Compact sharing */
-.share-section {
-  margin-top: 25px;
-}
-
-.share-section h2 {
-  font-size: 21px;
-}
-
-.share-section > p {
-  margin: 8px auto 13px;
-}
-
-.again-button {
-  min-height: 43px;
-}
-
-/* Smaller footer */
-.footer {
-  padding: 20px 12px 25px;
-}
-
-/* Extra optimisation for small phones */
-@media (max-width: 500px) {
-  .hero {
-    width: 92%;
-    min-height: auto;
-    padding-top: 25px;
-    padding-bottom: 15px;
-  }
-
-  .hero-art {
-    height: 115px;
-  }
-
-  .tree {
-    font-size: 78px;
-  }
-
-  .hero-description {
-    font-size: 12px;
-    margin: 10px auto 15px;
-  }
-
-  .founder-showcase {
-    width: 88%;
-    max-width: 260px;
-    margin: 12px auto 18px;
-  }
-
-  .founder-photo {
-    max-height: 390px;
-  }
-
-  .name-panel {
-    padding: 15px 13px;
-  }
-
-  .experience {
-    width: 92%;
-  }
-
-  .section-heading {
-    margin-top: 21px;
-  }
-
-  .footer p {
-    line-height: 1.6;
   }
 }
