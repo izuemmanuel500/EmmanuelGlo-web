@@ -25,11 +25,9 @@
 
   <main>
 
-    <!-- HOMEPAGE WITH YOUR CHRISTMAS PICTURE -->
+    <!-- HOMEPAGE -->
     <section class="hero" id="hero">
-
       <div class="hero-content">
-
         <div class="name-panel">
 
           <div class="panel-heading">
@@ -64,16 +62,13 @@
         <div class="hero-footer">
           ✦ MADE WITH LOVE FOR THE CHRISTMAS SEASON ✦
         </div>
-
       </div>
-
     </section>
 
     <!-- CHRISTMAS EXPERIENCE -->
     <section class="experience hidden" id="experience">
 
       <div class="greeting-card" id="greetingCard">
-
         <div class="card-decoration">✦ ✧ ✦</div>
         <p class="card-kicker">A SPECIAL MESSAGE FROM SANTA</p>
         <div class="card-tree">🎄</div>
@@ -90,7 +85,6 @@
         <div class="card-bottom">
           JOY • LOVE • PEACE • BLESSINGS
         </div>
-
       </div>
 
       <div class="section-heading">
@@ -102,7 +96,6 @@
       </div>
 
       <div class="verdict-box">
-
         <div class="verdict-top">
           <span>OFFICIAL CHRISTMAS REPORT</span>
           <span>2026</span>
@@ -118,7 +111,6 @@
         <div class="verdict-stamp">
           APPROVED BY SANTA ✓
         </div>
-
       </div>
 
       <div class="section-heading">
@@ -130,7 +122,6 @@
       </div>
 
       <div class="identity-box">
-
         <div class="identity-label">YOUR OFFICIAL TITLE</div>
         <div class="identity-emoji" id="identityEmoji">🍗</div>
         <h3 id="identityTitle">CHIEF CHICKEN PROTECTOR</h3>
@@ -142,12 +133,10 @@
         <span class="identity-tag">
           CERTIFIED DECEMBER LEGEND
         </span>
-
       </div>
 
-      <!-- EXISTING CHRISTMAS GIFT -->
+      <!-- PERSONAL CHRISTMAS GIFT -->
       <div class="gift-section">
-
         <div class="gift-sparkle">✨ 🎁 ✨</div>
         <p class="mini-label">ONE LAST SURPRISE</p>
 
@@ -167,46 +156,87 @@
           <h3 id="giftTitle">A GIFT OF BLESSINGS</h3>
           <p id="giftText"></p>
         </div>
-
       </div>
 
-      <!-- NEW: DROP A GIFT FOR SANTA -->
+      <!-- SITTING SANTA GIFT EXPERIENCE -->
       <section class="santa-gift-chat" id="santaGiftChat">
 
         <div class="santa-intro">
           <p class="mini-label">A SPECIAL VISIT TO THE NORTH POLE</p>
-          <h2>Meet Santa Emmanuel! 🎅</h2>
+          <h2>Santa's Christmas Gift Corner 🎅</h2>
           <p>
-            Santa is waiting to meet you.
-            Send him a Christmas gift and have a little chat!
+            Santa is waiting in his Christmas chair.
+            Send him a special present and leave your name
+            on the gift for everyone to see!
           </p>
         </div>
 
-        <!-- SANTA CHARACTER -->
+        <!-- SANTA AND HIS CHAIR -->
         <div class="santa-stage" id="santaStage">
 
           <div class="santa-lights">✨ ⭐ ✨</div>
 
-          <div class="santa-character" id="santaCharacter">
-            <div class="santa-avatar" id="santaAvatar">
-              🎅
+          <div class="santa-scene">
+
+            <div class="santa-chair" id="santaChair">
+
+              <div class="chair-back"></div>
+
+              <div class="santa-character" id="santaCharacter">
+
+                <div class="santa-hat">🎅</div>
+
+                <div class="santa-avatar" id="santaAvatar">
+                  🧑🏾‍🎄
+                </div>
+
+                <div class="santa-body">
+                  <div class="santa-belt"></div>
+                </div>
+
+                <div class="santa-legs">
+                  <span></span>
+                  <span></span>
+                </div>
+
+              </div>
+
+              <div class="chair-seat"></div>
+              <div class="chair-arm chair-arm-left"></div>
+              <div class="chair-arm chair-arm-right"></div>
+              <div class="chair-leg chair-leg-left"></div>
+              <div class="chair-leg chair-leg-right"></div>
+
             </div>
 
-            <div class="santa-name">
-              SANTA EMMANUEL
+            <!-- GIFTS ACCUMULATE BESIDE SANTA -->
+            <div class="santa-gift-collection">
+
+              <div class="collection-heading">
+                🎁 SANTA'S GIFT COLLECTION
+              </div>
+
+              <div
+                class="santa-present-pile"
+                id="santaPresentPile"
+                aria-live="polite"
+              ></div>
+
             </div>
 
-            <div class="santa-status" id="santaStatus">
-              Waiting for your visit ❤️
-            </div>
           </div>
 
+          <div class="santa-name">
+            SANTA EMMANUEL
+          </div>
+
+          <div class="santa-status" id="santaStatus">
+            Waiting for Christmas gifts ❤️
+          </div>
+
+          <!-- ANIMATED GIFT -->
           <div class="santa-gift-arrival" id="santaGiftArrival">
             🎁
-          </div>
-
-          <div class="santa-present-pile" id="santaPresentPile">
-            🎁 🎁 🎁
           </div>
 
         </div>
@@ -215,11 +245,11 @@
         <div class="drop-gift-area">
 
           <p class="mini-label">MAKE SANTA SMILE</p>
-          <h3>Drop a Gift for Santa!</h3>
+          <h3>Choose a Gift for Santa!</h3>
 
           <p>
-            Choose a beautiful present and send it
-            straight to Santa Emmanuel.
+            Select your favourite present.
+            Your gift will fly to Santa and carry your name!
           </p>
 
           <div class="gift-choice-grid">
@@ -229,6 +259,7 @@
               class="gift-choice"
               data-gift="Gold Gift"
               data-gift-emoji="🎁"
+              data-gift-color="gold"
             >
               <span class="gift-choice-icon">🎁</span>
               <strong>Gold Gift</strong>
@@ -240,6 +271,7 @@
               class="gift-choice"
               data-gift="Silver Gift"
               data-gift-emoji="🎁"
+              data-gift-color="silver"
             >
               <span class="gift-choice-icon">🎁</span>
               <strong>Silver Gift</strong>
@@ -251,6 +283,7 @@
               class="gift-choice"
               data-gift="Red Gift"
               data-gift-emoji="🎁"
+              data-gift-color="red"
             >
               <span class="gift-choice-icon">🎁</span>
               <strong>Red Gift</strong>
@@ -262,6 +295,7 @@
               class="gift-choice"
               data-gift="Special Gift"
               data-gift-emoji="💝"
+              data-gift-color="special"
             >
               <span class="gift-choice-icon">💝</span>
               <strong>Special Gift</strong>
@@ -274,82 +308,20 @@
             Select a gift to send to Santa.
           </p>
 
-        </div>
-
-        <!-- SANTA CONVERSATION -->
-        <div class="santa-chat-area">
-
-          <div class="chat-heading">
-            <span>🎅</span>
-            <div>
-              <h3>Talk to Santa</h3>
-              <small>Your Christmas conversation</small>
-            </div>
-          </div>
-
+          <!-- SANTA THANK-YOU MESSAGE -->
           <div
-            class="santa-chat-messages"
-            id="santaChatMessages"
+            class="santa-thankyou"
+            id="santaThankYou"
             aria-live="polite"
           >
-            <div class="chat-message santa-message">
-              <span class="chat-speaker">Santa Emmanuel</span>
-              <p>
-                Ho ho ho! Merry Christmas!
-                I'm happy you're here. How are you doing today?
-              </p>
-            </div>
+            🎅 Santa is ready to receive your gift!
           </div>
-
-          <div class="santa-chat-controls">
-
-            <input
-              type="text"
-              id="santaChatInput"
-              placeholder="Type your message to Santa..."
-              maxlength="300"
-              autocomplete="off"
-            >
-
-            <button
-              type="button"
-              id="santaSendButton"
-              aria-label="Send message"
-            >
-              ➤
-            </button>
-
-          </div>
-
-          <div class="santa-voice-controls">
-
-            <button
-              type="button"
-              id="santaMicButton"
-              class="santa-mic-button"
-            >
-              🎤 TALK TO SANTA
-            </button>
-
-            <button
-              type="button"
-              id="santaVoiceButton"
-              class="santa-voice-button"
-            >
-              🔊 ENABLE SANTA'S VOICE
-            </button>
-
-          </div>
-
-          <p class="santa-chat-note">
-            Santa can also talk aloud when voice is enabled.
-          </p>
 
         </div>
 
       </section>
 
-      <!-- EXISTING SHARE SECTION -->
+      <!-- SHARE SECTION -->
       <div class="share-section">
 
         <h2>Don't Enjoy Christmas Alone! ❤️</h2>
