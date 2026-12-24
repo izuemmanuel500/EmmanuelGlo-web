@@ -621,9 +621,10 @@ scroll-behavior: auto !important;
 }
 }
 
+
 /* ==========================================
-   SANTA EMMANUEL - CHRISTMAS EXPERIENCE
-   NEW SANTA GIFT AND CHAT DESIGN
+   SITTING SANTA EMMANUEL
+   CHRISTMAS GIFT COLLECTION
 ========================================== */
 
 .santa-gift-chat {
@@ -655,22 +656,20 @@ scroll-behavior: auto !important;
 
 .santa-stage {
   position: relative;
-  min-height: 260px;
+  min-height: 380px;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 48px 12px 20px;
   border: 1px solid #f4cc7860;
   border-radius: 20px;
   background:
-    radial-gradient(circle at center, #24583a, transparent 65%),
+    radial-gradient(circle at center, #24583a, transparent 70%),
     linear-gradient(145deg, #102f20, #061a11);
   box-shadow: 0 15px 35px #0005;
 }
 
 .santa-lights {
   position: absolute;
-  top: 17px;
+  top: 12px;
   left: 0;
   width: 100%;
   text-align: center;
@@ -684,54 +683,319 @@ scroll-behavior: auto !important;
   to { opacity: 1; }
 }
 
-.santa-character {
+/* SANTA AND GIFT COLLECTION SIDE BY SIDE */
+
+.santa-scene {
+  display: grid;
+  grid-template-columns: minmax(125px, .9fr) minmax(0, 1.1fr);
+  align-items: end;
+  gap: 8px;
+  min-height: 260px;
+}
+
+/* CHRISTMAS CHAIR */
+
+.santa-chair {
   position: relative;
-  z-index: 2;
-  text-align: center;
-  padding-top: 25px;
+  height: 245px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.chair-back {
+  position: absolute;
+  bottom: 73px;
+  width: 112px;
+  height: 170px;
+  border: 7px solid #d5a34d;
+  border-radius: 45px 45px 12px 12px;
+  background: linear-gradient(145deg, #9b2522, #54120f);
+  box-shadow: inset 0 0 18px #0007, 0 5px 12px #0006;
+}
+
+.chair-seat {
+  position: absolute;
+  bottom: 65px;
+  width: 132px;
+  height: 24px;
+  border: 5px solid #d5a34d;
+  border-radius: 10px;
+  background: #8b1f1a;
+  z-index: 4;
+}
+
+.chair-arm {
+  position: absolute;
+  bottom: 76px;
+  width: 17px;
+  height: 85px;
+  border: 4px solid #d5a34d;
+  border-radius: 9px;
+  background: #8b1f1a;
+  z-index: 5;
+}
+
+.chair-arm-left {
+  left: 1px;
+}
+
+.chair-arm-right {
+  right: 1px;
+}
+
+.chair-leg {
+  position: absolute;
+  bottom: 0;
+  width: 10px;
+  height: 68px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #7d4b22, #e0b75d);
+  z-index: 1;
+}
+
+.chair-leg-left {
+  left: 23px;
+}
+
+.chair-leg-right {
+  right: 23px;
+}
+
+/* SITTING SANTA CHARACTER */
+
+.santa-character {
+  position: absolute;
+  z-index: 3;
+  bottom: 78px;
+  left: 50%;
+  width: 105px;
+  height: 160px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.santa-hat {
+  position: relative;
+  z-index: 4;
+  font-size: 38px;
+  line-height: 1;
+  margin-bottom: -5px;
 }
 
 .santa-avatar {
-  width: 125px;
-  height: 125px;
-  margin: auto;
+  width: 67px;
+  height: 67px;
   display: grid;
   place-items: center;
-  font-size: 85px;
   border-radius: 50%;
-  background: #ffffff10;
-  border: 2px solid var(--gold);
-  box-shadow: 0 0 28px #ffd34f35;
+  border: 3px solid #f6d48c;
+  background: #a96b43;
+  font-size: 45px;
+  box-shadow: 0 0 15px #ffd34f40;
 }
 
+.santa-body {
+  position: relative;
+  width: 92px;
+  height: 67px;
+  margin-top: -2px;
+  border-radius: 35px 35px 14px 14px;
+  border: 3px solid #fff2d9;
+  background: linear-gradient(120deg, #c51f28, #761015);
+}
+
+.santa-body::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 100%;
+  height: 10px;
+  background: #fff8e8;
+  border-radius: 10px;
+}
+
+.santa-belt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 36px;
+  height: 8px;
+  background: #20170d;
+}
+
+.santa-belt::after {
+  content: "";
+  position: absolute;
+  left: 38px;
+  top: -3px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--gold);
+  border-radius: 3px;
+}
+
+.santa-legs {
+  display: flex;
+  gap: 8px;
+  margin-top: -1px;
+}
+
+.santa-legs span {
+  width: 38px;
+  height: 23px;
+  border-radius: 5px 5px 15px 15px;
+  background: #a71920;
+  border-bottom: 6px solid #fff5e6;
+}
+
+/* GIFT COLLECTION */
+
+.santa-gift-collection {
+  min-width: 0;
+  min-height: 220px;
+  align-self: end;
+  padding: 10px 7px;
+  border: 1px solid #ffd34f50;
+  border-radius: 13px;
+  background: #03190ebd;
+  box-shadow: inset 0 0 18px #0005;
+}
+
+.collection-heading {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.santa-present-pile {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-end;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 7px;
+  min-height: 170px;
+}
+
+/* INDIVIDUAL GIFT BOXES */
+
+.gift-box {
+  position: relative;
+  width: 62px;
+  min-height: 65px;
+  padding: 5px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffffa0;
+  border-radius: 5px;
+  box-shadow: 0 4px 7px #0008;
+  animation: giftLand .55s ease both;
+}
+
+.gift-box.gold {
+  background: linear-gradient(135deg, #ffe58a, #bd7810);
+}
+
+.gift-box.silver {
+  background: linear-gradient(135deg, #ffffff, #77838e);
+}
+
+.gift-box.red {
+  background: linear-gradient(135deg, #ff6868, #920d20);
+}
+
+.gift-box.special {
+  background: linear-gradient(135deg, #e8a1ff, #7731a3);
+}
+
+.gift-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 9px;
+  background: #fff9d5a8;
+}
+
+.gift-box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background: #fff9d5a8;
+}
+
+.gift-box-emoji {
+  position: relative;
+  z-index: 2;
+  font-size: 23px;
+  line-height: 1.2;
+}
+
+.gift-box-name {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  margin-top: 5px;
+  padding: 3px 4px;
+  border-radius: 3px;
+  background: #fffaf0;
+  color: #24170c;
+  font-size: 8px;
+  font-weight: 900;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@keyframes giftLand {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(.7);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* SANTA NAME AND STATUS */
+
 .santa-name {
+  text-align: center;
   color: var(--gold);
   font-weight: 900;
   font-size: 12px;
   letter-spacing: 2px;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .santa-status {
+  text-align: center;
   color: #d5e1d7;
-  font-size: 10px;
+  font-size: 11px;
   margin-top: 7px;
 }
 
-.santa-present-pile {
-  position: absolute;
-  bottom: 10px;
-  right: 12px;
-  font-size: 27px;
-  opacity: .85;
-}
+/* FLYING GIFT */
 
 .santa-gift-arrival {
   position: absolute;
-  z-index: 5;
-  left: 12px;
+  z-index: 8;
+  left: 10px;
   bottom: 20px;
-  font-size: 35px;
+  font-size: 34px;
   opacity: 0;
   pointer-events: none;
 }
@@ -747,15 +1011,19 @@ scroll-behavior: auto !important;
   }
   20% {
     opacity: 1;
-    transform: translate(30px, -45px) scale(1.1);
+    transform: translate(35px, -65px) scale(1.3);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(120px, -125px) scale(1);
   }
   100% {
-    opacity: 1;
-    transform: translate(145px, -115px) scale(.6);
+    opacity: 0;
+    transform: translate(175px, -90px) scale(.6);
   }
 }
 
-/* GIFT CHOICES */
+/* GIFT SELECTION */
 
 .drop-gift-area {
   text-align: center;
@@ -825,168 +1093,51 @@ scroll-behavior: auto !important;
   line-height: 1.6;
 }
 
-/* SANTA CHAT */
+/* THANK-YOU MESSAGE */
 
-.santa-chat-area {
-  padding: 18px 14px;
-  border: 1px solid #f4cc7845;
-  border-radius: 18px;
-  background: linear-gradient(145deg, #102d20, #071b12);
-}
-
-.chat-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #ffffff16;
-}
-
-.chat-heading > span {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #ffffff10;
-  font-size: 24px;
-}
-
-.chat-heading h3 {
-  color: var(--gold);
+.santa-thankyou {
+  margin-top: 15px;
+  padding: 14px 10px;
+  border: 1px solid #ffd34f55;
+  border-radius: 12px;
+  background: #ffffff0b;
+  color: var(--gold-light);
   font-family: 'Playfair Display', serif;
-  font-size: 19px;
-}
-
-.chat-heading small {
-  display: block;
-  color: #aebfb2;
-  font-size: 10px;
-  margin-top: 4px;
-}
-
-.santa-chat-messages {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-height: 300px;
-  overflow-y: auto;
-  padding: 16px 2px;
-}
-
-.chat-message {
-  max-width: 88%;
-  padding: 11px 13px;
-  border-radius: 13px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-
-.santa-message {
-  align-self: flex-start;
-  background: #ffffff10;
-  border: 1px solid #f4cc7825;
-  color: #e9f0e9;
-}
-
-.visitor-message {
-  align-self: flex-end;
-  background: #174b30;
-  border: 1px solid #ffd34f35;
-  color: white;
-}
-
-.chat-speaker {
-  display: block;
-  color: var(--gold);
-  font-size: 9px;
-  font-weight: 900;
-  margin-bottom: 5px;
-}
-
-.chat-message p {
-  margin: 0;
-}
-
-.santa-chat-controls {
-  display: flex;
-  gap: 8px;
-  padding-top: 10px;
-}
-
-.santa-chat-controls input {
-  min-width: 0;
-  flex: 1;
-  height: 46px;
-  padding: 0 12px;
-  border: 1px solid #f4cc7850;
-  border-radius: 11px;
-  outline: none;
-  background: #03190e;
-  color: white;
-  font-size: 12px;
-}
-
-.santa-chat-controls input::placeholder {
-  color: #9aada0;
-}
-
-.santa-chat-controls button {
-  width: 48px;
-  flex-shrink: 0;
-  border: 0;
-  border-radius: 11px;
-  background: linear-gradient(110deg, #ffe16b, #f2a900);
-  color: #102015;
-  font-size: 21px;
-  font-weight: 900;
-}
-
-.santa-voice-controls {
-  display: flex;
-  gap: 9px;
-  margin-top: 12px;
-}
-
-.santa-voice-controls button {
-  flex: 1;
-  min-width: 0;
-  min-height: 43px;
-  padding: 8px 5px;
-  border: 1px solid #f4cc7860;
-  border-radius: 10px;
-  background: #ffffff09;
-  color: var(--gold);
-  font-size: 9px;
-  font-weight: 900;
-}
-
-.santa-chat-note {
   text-align: center;
-  color: #9fb3a4;
-  font-size: 9px;
-  margin-top: 12px;
+  animation: enter .4s ease;
 }
 
 /* MOBILE */
 
 @media (max-width: 500px) {
   .santa-stage {
-    min-height: 245px;
+    min-height: 350px;
+    padding-left: 7px;
+    padding-right: 7px;
   }
 
-  .santa-avatar {
-    width: 112px;
-    height: 112px;
-    font-size: 75px;
+  .santa-scene {
+    grid-template-columns: minmax(115px, .9fr) minmax(0, 1.1fr);
+    gap: 5px;
   }
 
-  .santa-voice-controls {
-    flex-direction: column;
+  .santa-chair {
+    transform: scale(.92);
+    transform-origin: bottom center;
   }
 
-  .santa-voice-controls button {
-    width: 100%;
+  .santa-gift-collection {
+    padding: 8px 4px;
+  }
+
+  .gift-box {
+    width: 55px;
+    min-height: 59px;
+  }
+
+  .gift-box-name {
+    font-size: 7px;
   }
 }
